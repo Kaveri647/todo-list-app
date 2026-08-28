@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TaskFlow - Modern To-Do List and Productivity Dashboard">
+
+    <title>TaskFlow | To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <div class="logo-icon">✓</div>
+
+                <div class="logo-text">
+                    <h1>TaskFlow</h1>
+                    <span>Stay Productive</span>
+                </div>
+            </div>
+
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+
+                <button class="nav-item active" type="button" data-filter="all">
+                    <span class="nav-icon">🏠</span>
+                    <span>Today</span>
+                </button>
+
+                <button class="nav-item" type="button" data-filter="all">
+                    <span class="nav-icon">📋</span>
+                    <span>All Tasks</span>
+                </button>
+
+                <button class="nav-item" type="button" data-filter="active">
+                    <span class="nav-icon">⚡</span>
+                    <span>Active</span>
+                </button>
+
+                <button class="nav-item" type="button" data-filter="completed">
+                    <span class="nav-icon">✅</span>
+                    <span>Completed</span>
+                </button>
+
+                <button class="nav-item" type="button" data-filter="skipped">
+                    <span class="nav-icon">⏭️</span>
+                    <span>Skipped</span>
+                </button>
+
+            </nav>
+
+
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+
+                <!-- Theme Toggle -->
+                <button
+                    id="themeToggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle dark and light theme"
+                    title="Change theme"
+                >
+                    <span>🎨 Theme</span>
+                    <span id="themeIcon">🌙</span>
+                </button>
+
+                <div class="sidebar-quote">
+                    <p>"Small progress is still progress."</p>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="main-content">
+
+
+            <!-- Top Header -->
+            <header class="top-header">
+
+                <!-- Mobile Menu -->
+                <button
+                    id="menuToggle"
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Open menu"
+                >
+                    ☰
+                </button>
+
+
+                <!-- Greeting -->
+                <div class="header-greeting">
+
+                    <p class="welcome-label">
+                        PRODUCTIVITY DASHBOARD
+                    </p>
+
+                    <h2 id="greeting">
+                        Good Morning 👋
+                    </h2>
+
+                    <p class="welcome-message">
+                        Let's make today productive!
+                    </p>
+
+                </div>
+
+
+                <!-- Date and Time -->
+                <div class="header-date-time">
+
+                    <div class="date-box">
+                        <span class="date-icon">📅</span>
+
+                        <div>
+                            <span class="date-label">
+                                TODAY
+                            </span>
+
+                            <p id="currentDate">
+                                Loading...
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="time-box">
+                        <span class="date-icon">🕒</span>
+
+                        <div>
+                            <span class="date-label">
+                                TIME
+                            </span>
+
+                            <p id="currentTime">
+                                Loading...
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= STATISTICS ================= -->
+            <section class="overview-section">
+
+                <article class="overview-card">
+                    <div class="overview-icon">📋</div>
+
+                    <div>
+                        <p>Total Tasks</p>
+                        <h3 id="totalTaskCount">0</h3>
+                    </div>
+                </article>
+
+
+                <article class="overview-card">
+                    <div class="overview-icon">⚡</div>
+
+                    <div>
+                        <p>Active Tasks</p>
+                        <h3 id="taskCount">0</h3>
+                    </div>
+                </article>
+
+
+                <article class="overview-card">
+                    <div class="overview-icon">🎉</div>
+
+                    <div>
+                        <p>Completed</p>
+                        <h3 id="completedTaskCount">0</h3>
+                    </div>
+                </article>
+
+
+                <article class="overview-card">
+                    <div class="overview-icon">⏭️</div>
+
+                    <div>
+                        <p>Skipped</p>
+                        <h3 id="skippedTaskCount">0</h3>
+                    </div>
+                </article>
+
+            </section>
+
+
+            <!-- ================= PROGRESS ================= -->
+            <section class="progress-section">
+
+                <div class="progress-info">
+
+                    <div>
+                        <p class="section-label">
+                            DAILY PROGRESS
+                        </p>
+
+                        <h2>
+                            Keep Moving Forward 🚀
+                        </h2>
+                    </div>
+
+                    <div class="progress-percentage">
+                        <span id="progressPercent">0</span>%
+                    </div>
+
+                </div>
+
+
+                <div class="progress-bar">
+                    <div
+                        id="progressFill"
+                        class="progress-fill"
+                    ></div>
+                </div>
+
+
+                <p
+                    id="progressMessage"
+                    class="progress-message"
+                >
+                    Add your first task to begin!
+                </p>
+
+            </section>
+
+
+            <!-- ================= ADD TASK ================= -->
+            <section class="add-task-section">
+
+                <div class="section-title">
+
+                    <div class="section-title-icon">
+                        +
+                    </div>
+
+                    <div>
+                        <h2>Add New Task</h2>
+
+                        <p>
+                            What would you like to accomplish?
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="task-input-wrapper">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Type your task here..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        id="addTaskBtn"
+                        type="button"
+                    >
+                        ＋ Add Task
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= TASK HEADER ================= -->
+            <section class="tasks-header">
+
+                <div>
+                    <p class="section-label">
+                        MY TASKS
+                    </p>
+
+                    <h2>
+                        Manage Your Tasks
+                    </h2>
+                </div>
+
+
+                <!-- Filters -->
+                <div class="filter-section">
+
+                    <button
+                        class="filter-btn active"
+                        type="button"
+                        data-filter="all"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        type="button"
+                        data-filter="active"
+                    >
+                        Active
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        type="button"
+                        data-filter="completed"
+                    >
+                        Completed
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        type="button"
+                        data-filter="skipped"
+                    >
+                        Skipped
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= TASK LIST ================= -->
+            <section class="tasks-section">
+
+                <ul
+                    id="taskList"
+                    class="task-list"
+                >
+                    <!-- JavaScript adds tasks here -->
+                </ul>
+
+
+                <!-- Empty State -->
+                <div
+                    id="emptyState"
+                    class="empty-state"
+                >
+
+                    <div class="empty-icon">
+                        📝
+                    </div>
+
+                    <h3>No tasks yet!</h3>
+
+                    <p>
+                        Add your first task and start being productive.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= FOOTER ================= -->
+            <footer class="dashboard-footer">
+
+                <p>
+                    ✨ Focus on one task at a time.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= MORE OPTIONS MODAL ================= -->
+    <div
+        id="moreModal"
+        class="more-modal"
+    >
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h3>Task Options</h3>
+
+                <button
+                    id="closeModal"
+                    class="close-modal"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    id="modalEditBtn"
+                    type="button"
+                >
+                    ✏️ Edit Task
+                </button>
+
+                <button
+                    id="modalSkipBtn"
+                    type="button"
+                >
+                    ⏭️ Skip Task
+                </button>
+
+                <button
+                    id="modalDeleteBtn"
+                    class="danger-btn"
+                    type="button"
+                >
+                    🗑️ Delete Task
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
